@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowDownRight, ArrowRight, ArrowUpRight, Bell, CalendarDays,
-  Check, ChevronDown, CircleHelp, Clapperboard, Clock3, Command, Compass,
-  CreditCard, Flame, FolderHeart, Heart, LayoutDashboard, Lightbulb,
+  Activity, ArrowRight, ArrowUpRight, Bell, CalendarDays,
+  Check, ChevronDown, CircleHelp, Clapperboard,
+  CreditCard, FolderHeart, Heart, LayoutDashboard, Lightbulb,
   MessageCircle, MoreHorizontal, Plus, Search, Settings, Sparkles, Target,
   TrendingUp, Users, Video, WandSparkles, X
 } from "lucide-react";
@@ -35,7 +35,6 @@ export default function Home() {
   const [showComposer, setShowComposer] = useState(false);
   const [idea, setIdea] = useState("");
   const [generated, setGenerated] = useState(false);
-  const [done, setDone] = useState<string[]>(["Brief approved"]);
   const filteredDeals = useMemo(() => deals.filter(d => (d.brand + d.campaign).toLowerCase().includes(query.toLowerCase())), [query]);
 
   return (
