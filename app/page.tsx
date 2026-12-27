@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import {
   Activity, ArrowRight, ArrowUpRight, Bell, CalendarDays,
   Check, ChevronDown, CircleHelp, Clapperboard,
@@ -96,7 +97,7 @@ export default function Home() {
   );
 }
 
-function Stat({icon, label, value, change, note, positive}: {icon?: React.ReactNode; label:string; value:string; change:string; note?:string; positive?:boolean}) {
+function Stat({icon, label, value, change, note, positive}: {icon?: ReactNode; label:string; value:string; change:string; note?:string; positive?:boolean}) {
   return <div className="stat-card"><div className="stat-top"><span>{label}</span><i>{icon ?? <Target size={16}/>}</i></div><div className="stat-value">{value}</div><div className="stat-change"><span className={positive ? "positive" : ""}><ArrowUpRight size={13}/>{change}</span><small>{note ?? "vs. last month"}</small></div></div>;
 }
 function Platform({icon,name,followers,percent,width,tone}:{icon:string;name:string;followers:string;percent:string;width:string;tone:string}) {
